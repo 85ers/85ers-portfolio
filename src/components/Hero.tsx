@@ -130,28 +130,28 @@ export default function Hero() {
             <div className="absolute inset-0 flex flex-col items-center justify-center z-20">
                 {/* Top Navigation */}
                 <motion.nav
-                    className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 md:px-12 py-2.5"
+                    className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 min-[360px]:px-6 md:px-12 py-2.5"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.3 }}
                 >
-                    <div className="flex gap-6 md:gap-10">
+                    <div className="flex gap-4 min-[360px]:gap-5 md:gap-10">
                         {navItems.slice(0, 2).map((item) => (
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                className="inline-flex items-center min-h-11 text-[11px] md:text-xs tracking-[0.2em] uppercase text-white/50 hover:text-[#008080] transition-colors duration-500"
+                                className="inline-flex items-center min-h-11 text-[12px] md:text-xs tracking-[0.12em] md:tracking-[0.2em] uppercase text-white/55 hover:text-[#00b3b3] transition-colors duration-500"
                             >
                                 {item.label}
                             </Link>
                         ))}
                     </div>
-                    <div className="flex gap-6 md:gap-10">
+                    <div className="flex gap-4 min-[360px]:gap-5 md:gap-10">
                         {navItems.slice(2).map((item) => (
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                className="inline-flex items-center min-h-11 text-[11px] md:text-xs tracking-[0.2em] uppercase text-white/50 hover:text-[#008080] transition-colors duration-500"
+                                className="inline-flex items-center min-h-11 text-[12px] md:text-xs tracking-[0.12em] md:tracking-[0.2em] uppercase text-white/55 hover:text-[#00b3b3] transition-colors duration-500"
                             >
                                 {item.label}
                             </Link>
@@ -173,7 +173,7 @@ export default function Hero() {
                         85ers
                     </motion.h1>
                     <motion.p
-                        className="mt-3 text-[10px] md:text-xs tracking-[0.5em] uppercase text-white/40"
+                        className="mt-3 text-[12px] md:text-xs tracking-[0.5em] uppercase text-white/55"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.8, duration: 1 }}
@@ -224,7 +224,7 @@ export default function Hero() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 2, duration: 1 }}
                 >
-                    <span className="text-[9px] tracking-[0.3em] uppercase text-white/25">
+                    <span className="text-[12px] tracking-[0.3em] uppercase text-white/55">
                         Scroll
                     </span>
                     <motion.div

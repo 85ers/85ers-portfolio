@@ -50,7 +50,7 @@ export default function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={social.label}
-                            className="text-white/25 hover:text-[#008080] transition-colors duration-500"
+                            className="text-white/55 hover:text-[#00b3b3] transition-colors duration-500"
                         >
                             <social.icon className="w-4 h-4" />
                         </a>
@@ -59,7 +59,7 @@ export default function Footer() {
 
                 {/* Copyright */}
                 <motion.p
-                    className="text-[10px] tracking-[0.3em] text-white/15 uppercase"
+                    className="text-[12px] text-center tracking-[0.1em] text-white/55 uppercase"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}

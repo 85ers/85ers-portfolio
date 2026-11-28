@@ -338,6 +338,13 @@ const works: Work[] = [
     },
 ];
 
+// 日本語の語の途中で折り返しにくいように、「：」の後ろと「（」の前で先に改行させる
+function Phrases({ text }: { text: string }) {
+    return text.split(/(?<=：)|(?=（)/).map((part) => (
+        <span key={part} className="inline-block">{part}</span>
+    ));
+}
+
 function WorkArticle({ work, delay }: { work: Work; delay: number }) {
     const ref = useRef(null);
     const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -384,7 +391,7 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
                                 "px-4 py-2 text-xs tracking-[0.15em] border transition-colors duration-300 " +
                                 (i === active
                                     ? "border-[#008080] bg-[#008080]/15 text-white"
-                                    : "border-white/15 text-white/50 hover:border-[#008080]/50 hover:text-white/80")
+                                    : "border-white/15 text-white/55 hover:border-[#008080]/50 hover:text-white/80")
                             }
                         >
                             {v.label}
@@ -409,7 +416,7 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
                         <source src={current.src} type="video/mp4" />
                     </video>
                 </div>
-                <p className="mt-3 text-[12px] leading-relaxed text-white/40">
+                <p className="mt-3 text-[12px] leading-relaxed text-white/55">
                     {current.label}（{current.duration}）― {current.note}
                 </p>
                 {work.figures && (
@@ -418,7 +425,7 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
                             <figure key={f.src}>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={f.src} alt={f.caption} loading="lazy" className="w-full border border-white/10" />
-                                <figcaption className="mt-2 text-[11px] leading-snug text-white/40">{f.caption}</figcaption>
+                                <figcaption className="mt-2 text-[12px] leading-snug text-white/55">{f.caption}</figcaption>
                             </figure>
                         ))}
                     </div>
@@ -426,14 +433,14 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
             </div>
 
             <div className={work.vertical ? "lg:col-span-3" : "lg:col-span-2"}>
-                <p className="text-[10px] tracking-[0.3em] uppercase text-[#008080]/70">{work.kicker}</p>
+                <p className="text-[12px] tracking-[0.15em] uppercase text-[#00b3b3]">{work.kicker}</p>
                 <h3 className="mt-3 text-2xl md:text-3xl font-bold tracking-wide text-white leading-snug">
                     {work.title}
                 </h3>
-                <p className="mt-1 text-sm text-white/40">{work.subtitle}</p>
+                <p className="mt-1 text-sm text-white/55">{work.subtitle}</p>
 
                 {work.description.map((d) => (
-                    <p key={d} className="mt-6 text-sm leading-relaxed text-white/60">
+                    <p key={d} className="mt-6 text-sm leading-relaxed text-white/75">
                         {d}
                     </p>
                 ))}
@@ -441,22 +448,22 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
                 <dl className="mt-8 space-y-4">
                     {work.scope.map((s) => (
                         <div key={s.k} className="flex gap-4 text-sm">
-                            <dt className="w-24 shrink-0 text-[11px] tracking-[0.2em] uppercase text-[#008080]/70 pt-0.5">
+                            <dt className="w-24 shrink-0 text-[12px] tracking-[0.1em] uppercase text-[#5fa3a3] pt-0.5">
                                 {s.k}
                             </dt>
-                            <dd className="text-white/60 leading-relaxed">{s.v}</dd>
+                            <dd className="text-white/75 leading-relaxed">{s.v}</dd>
                         </div>
                     ))}
                 </dl>
 
                 {work.memo && (
                     <div className="mt-8 border border-white/10 p-4">
-                        <p className="text-[10px] tracking-[0.3em] uppercase text-[#008080]/70">制作メモ</p>
+                        <p className="text-[12px] tracking-[0.15em] uppercase text-[#5fa3a3]">制作メモ</p>
                         <dl className="mt-3 space-y-2">
                             {work.memo.map((m) => (
                                 <div key={m.k} className="flex gap-4 text-xs">
-                                    <dt className="w-28 shrink-0 text-white/40">{m.k}</dt>
-                                    <dd className="text-white/70 leading-relaxed">{m.v}</dd>
+                                    <dt className="w-28 shrink-0 text-white/55">{m.k}</dt>
+                                    <dd className="text-white/75 leading-relaxed">{m.v}</dd>
                                 </div>
                             ))}
                         </dl>
@@ -465,25 +472,25 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
 
                 {work.gallery && (
                     <div className="mt-8">
-                        <p className="text-[10px] tracking-[0.3em] uppercase text-[#008080]/70">スタイルフレーム</p>
+                        <p className="text-[12px] tracking-[0.15em] uppercase text-[#5fa3a3]">スタイルフレーム</p>
                         <div className={"mt-3 grid gap-2 " + (work.galleryWide ? "grid-cols-2" : "grid-cols-3")}>
                             {work.gallery.map((g) => (
                                 <figure key={g.src}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={g.src} alt={g.caption} loading="lazy" className={"w-full object-cover border border-white/10 " + (work.galleryWide ? "aspect-video" : "aspect-[9/16]")} />
-                                    <figcaption className="mt-1 text-[10px] leading-snug text-white/40">{g.caption}</figcaption>
+                                    <figcaption className="mt-1 text-[12px] leading-snug text-white/55 [overflow-wrap:anywhere]"><Phrases text={g.caption} /></figcaption>
                                 </figure>
                             ))}
                         </div>
                     </div>
                 )}
 
-                <p className="mt-8 text-[11px] leading-relaxed text-white/30">{work.footnote}</p>
+                <p className="mt-8 text-[12px] leading-relaxed text-pretty text-white/55">{work.footnote}</p>
                 {work.credits && (
-                    <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-white/30">
+                    <ul className="mt-2 space-y-1 text-[12px] leading-relaxed text-white/55">
                         {work.credits.map((c) => (
                             <li key={c.href}>
-                                <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/60">
+                                <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:text-white/80">
                                     {c.label}
                                 </a>
                             </li>
@@ -516,7 +523,7 @@ export default function Works() {
         <section
             id="works"
             ref={sectionRef}
-            className="relative py-32 md:py-44 px-6 md:px-16 lg:px-24"
+            className="relative py-32 md:py-44 px-6 md:px-16 lg:px-24 [word-break:auto-phrase]"
         >
             {/* Section Header */}
             <motion.div
@@ -527,7 +534,7 @@ export default function Works() {
             >
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">Works</h2>
                 <div className="mt-4 w-12 h-px bg-[#008080]/40" />
-                <p className="mt-6 text-white/50 text-sm md:text-base leading-relaxed max-w-xl">
+                <p className="mt-6 text-white/55 text-sm md:text-base leading-relaxed max-w-xl">
                     自主制作の作例を種類ごとに並べています。
                 </p>
             </motion.div>
@@ -541,9 +548,9 @@ export default function Works() {
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={w.variants[0].poster} alt="" loading="lazy" className="w-full h-full object-contain" />
                                 </div>
-                                <p className="mt-2 text-[11px] leading-snug text-[#00b3b3]">{w.group}</p>
+                                <p className="mt-2 text-[12px] leading-snug text-[#00b3b3]"><Phrases text={w.group} /></p>
                                 <p className="mt-1 text-sm leading-snug text-white/80 group-hover:text-white">{w.title}</p>
-                                <p className="mt-1 text-[11px] text-white/50">
+                                <p className="mt-1 text-[12px] text-white/55">
                                     {w.variants[0].duration}
                                     {w.variants.length > 1 && `（全${w.variants.length}本）`}
                                 </p>
@@ -558,7 +565,7 @@ export default function Works() {
                     <div key={w.id} id={w.slug} className="scroll-mt-8">
                         {(i === 0 || works[i - 1].group !== w.group) && (
                             <div className="max-w-6xl mx-auto mb-10 flex items-center gap-4">
-                                <span className="text-[11px] tracking-[0.3em] uppercase text-white/50">{w.group}</span>
+                                <span className="text-[12px] tracking-[0.15em] uppercase text-white/55">{w.group}</span>
                                 <span className="flex-1 h-px bg-white/10" />
                             </div>
                         )}

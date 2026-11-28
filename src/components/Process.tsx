@@ -19,7 +19,7 @@ export default function Process() {
         <section
             id="process"
             ref={sectionRef}
-            className="relative py-32 md:py-48 px-6 md:px-16 lg:px-24 overflow-hidden"
+            className="relative py-32 md:py-48 px-6 md:px-16 lg:px-24 overflow-hidden [word-break:auto-phrase]"
         >
             {/* Section Header */}
             <motion.div
@@ -28,14 +28,14 @@ export default function Process() {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8 }}
             >
-                <p className="text-[10px] tracking-[0.4em] uppercase text-[#008080]/60">
+                <p className="text-[12px] tracking-[0.4em] uppercase text-[#00b3b3]">
                     Workflow
                 </p>
                 <h2 className="mt-2 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
                     Process
                 </h2>
                 <div className="mt-4 w-12 h-px bg-[#008080]/40" />
-                <p className="mt-6 text-sm text-white/40 max-w-lg leading-relaxed">
+                <p className="mt-6 text-sm text-white/55 max-w-lg leading-relaxed">
                     工程の区切りで途中の状態を共有しながら進めます。
                 </p>
             </motion.div>
@@ -84,14 +84,14 @@ export default function Process() {
                         animate={isInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
                     >
-                        <span className="text-[10px] tracking-[0.2em] text-[#008080]/50">
+                        <span className="text-[12px] tracking-[0.2em] text-[#5fa3a3]">
                             {item.step}
                         </span>
-                        <p className="mt-1 text-xs font-semibold tracking-wider text-white/70 group-hover:text-[#008080] transition-colors duration-300">
+                        <p className="mt-1 text-xs font-semibold tracking-wider text-white/85 group-hover:text-[#00b3b3] transition-colors duration-300">
                             {item.title}
                         </p>
-                        <p className="mt-1 text-[11px] text-white/50">{item.desc}</p>
-                        <p className="mt-3 text-[12px] leading-relaxed text-balance text-white/60">{item.detail}</p>
+                        <p className="mt-1 text-[12px] text-white/55">{item.desc}</p>
+                        <p className="mt-3 text-[12px] leading-relaxed text-balance text-white/75">{item.detail}</p>
                     </motion.div>
                 ))}
             </motion.div>

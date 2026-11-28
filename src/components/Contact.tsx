@@ -22,7 +22,7 @@ export default function Contact() {
             <section
                 id="contact"
                 ref={sectionRef}
-                className="relative py-32 md:py-44 px-6 md:px-16 lg:px-24 min-h-[70vh] flex items-center overflow-x-clip"
+                className="relative py-32 md:py-44 px-6 md:px-16 lg:px-24 min-h-[70vh] flex items-center overflow-x-clip [word-break:auto-phrase]"
             >
                 <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
                     {/* Left: Giant Typography */}
@@ -53,11 +53,11 @@ export default function Contact() {
                                 transition={{ delay: 0.5, duration: 0.8 }}
                             >
                                 映像制作の
-                                <span className="text-[#008080] teal-glow-sm">ご相談</span>
+                                <span className="text-[#00b3b3] teal-glow-sm">ご相談</span>
                                 はこちら
                             </motion.h3>
                             <motion.p
-                                className="text-sm text-white/40 leading-relaxed"
+                                className="text-sm text-white/55 leading-relaxed"
                                 initial={{ opacity: 0 }}
                                 animate={isInView ? { opacity: 1 } : {}}
                                 transition={{ delay: 0.7, duration: 0.8 }}
@@ -76,7 +76,7 @@ export default function Contact() {
                             transition={{ delay: 0.9, duration: 0.8 }}
                         >
                             <div className="w-2 h-2 rounded-full bg-[#008080] animate-pulse" />
-                            <p className="text-xs tracking-wide text-white/50">
+                            <p className="text-xs tracking-wide text-white/55">
                                 ご返信の目安は2営業日ほどです
                             </p>
                         </motion.div>
@@ -85,7 +85,7 @@ export default function Contact() {
                         <motion.a
                             href="https://forms.gle/mxucbJBfzUWBCBbb8"
                             onClick={handleContactClick}
-                            className="group inline-flex items-center gap-3 px-6 md:px-10 py-5 bg-[#008080] hover:bg-[#00b3b3] text-white font-semibold tracking-wide transition-all duration-500 teal-box-glow hover:shadow-[0_0_40px_rgba(0,128,128,0.5)] cursor-pointer"
+                            className="group inline-flex items-center gap-3 px-6 md:px-10 py-5 bg-[#008080] hover:bg-[#006d6d] text-white font-semibold tracking-wide transition-all duration-500 teal-box-glow hover:shadow-[0_0_40px_rgba(0,128,128,0.5)] cursor-pointer"
                             initial={{ opacity: 0, y: 20 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ delay: 1.1, duration: 0.8 }}
@@ -113,7 +113,7 @@ export default function Contact() {
 
                         {/* Email */}
                         <motion.p
-                            className="text-xs text-white/50 leading-relaxed"
+                            className="text-xs text-white/55 leading-relaxed"
                             initial={{ opacity: 0 }}
                             animate={isInView ? { opacity: 1 } : {}}
                             transition={{ delay: 1.3, duration: 0.8 }}
@@ -134,13 +134,13 @@ export default function Contact() {
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ delay: 1.4, duration: 0.8 }}
                         >
-                            <p className="text-[10px] tracking-[0.3em] uppercase text-[#008080]/70">
+                            <p className="text-[12px] tracking-[0.15em] uppercase text-[#00b3b3]">
                                 制作会社・企業のご担当者様へ
                             </p>
                             <dl className="mt-4 space-y-3 text-xs leading-relaxed">
                                 <div className="flex gap-4">
-                                    <dt className="w-16 shrink-0 text-white/40">対応範囲</dt>
-                                    <dd className="text-white/70">
+                                    <dt className="w-16 shrink-0 text-white/55">対応範囲</dt>
+                                    <dd className="text-white/75">
                                         <ul className="space-y-1">
                                             <li>機構・製品の解説CG（Blender）</li>
                                             <li>実写へのCG合成（トラッキング・影・反射・色合わせ）</li>
@@ -148,16 +148,16 @@ export default function Contact() {
                                             <li>SNS向けショート</li>
                                             <li>支給イラスト・漫画原稿のパーツ分解とモーション制作（漫画PVなど）</li>
                                         </ul>
-                                        <p className="mt-2 text-white/50">撮影は行いません。</p>
+                                        <p className="mt-2 text-white/55">撮影は行いません。</p>
                                     </dd>
                                 </div>
                                 <div className="flex gap-4">
-                                    <dt className="w-16 shrink-0 text-white/40">ご相談</dt>
-                                    <dd className="text-white/70">メールまたはフォームから。リモートでの対応を基本とします。</dd>
+                                    <dt className="w-16 shrink-0 text-white/55">ご相談</dt>
+                                    <dd className="text-white/75">メールまたはフォームから。リモートでの対応を基本とします。</dd>
                                 </div>
                                 <div className="flex gap-4">
-                                    <dt className="w-16 shrink-0 text-white/40">条件</dt>
-                                    <dd className="text-white/70">
+                                    <dt className="w-16 shrink-0 text-white/55">条件</dt>
+                                    <dd className="text-white/75">
                                         修正回数・納期・お支払い条件は、事前に書面またはメールで確認します。
                                     </dd>
                                 </div>
