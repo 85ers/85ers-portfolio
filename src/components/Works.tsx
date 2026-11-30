@@ -27,7 +27,7 @@ type Work = {
     footnote: string;
     gallery?: { src: string; caption: string }[];
     galleryWide?: boolean;
-    figures?: { src: string; caption: string }[];
+    figures?: { src: string; width: number; height: number; caption: string }[];
     credits?: { label: string; href: string }[];
     variants: Variant[];
 };
@@ -328,8 +328,8 @@ const works: Work[] = [
             { label: "効果音：効果音ラボ", href: "https://soundeffect-lab.info/" },
         ],
         figures: [
-            { src: "/works/zero/zero-pipeline.jpg", caption: "制作の流れ：元の絵と切り分けたパーツ（Photoshop）／ベクター原盤（Illustrator）／3D親子リグとスライダー（After Effects）" },
-            { src: "/works/zero/zero-breakdown.jpg", caption: "3Dレイヤー分解（0:16〜）：6枚のレイヤーをZ軸に展開" },
+            { src: "/works/zero/zero-pipeline.jpg", width: 1800, height: 810, caption: "制作の流れ：元の絵と切り分けたパーツ（Photoshop）／ベクター原盤（Illustrator）／3D親子リグとスライダー（After Effects）" },
+            { src: "/works/zero/zero-breakdown.jpg", width: 1400, height: 787, caption: "3Dレイヤー分解（0:16〜）：6枚のレイヤーをZ軸に展開" },
         ],
         variants: [
             { id: "wide", label: "16:9（横）", src: "/works/zero/zero-16x9.mp4", poster: "/works/zero/zero-16x9-poster.jpg", duration: "18秒", note: "本編16秒＋3Dレイヤー分解2秒。" },
@@ -424,7 +424,7 @@ function WorkArticle({ work, delay }: { work: Work; delay: number }) {
                         {work.figures.map((f) => (
                             <figure key={f.src}>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={f.src} alt={f.caption} loading="lazy" className="w-full border border-white/10" />
+                                <img src={f.src} alt={f.caption} width={f.width} height={f.height} loading="lazy" className="w-full h-auto border border-white/10" />
                                 <figcaption className="mt-2 text-[12px] leading-snug text-white/55">{f.caption}</figcaption>
                             </figure>
                         ))}

@@ -8,6 +8,9 @@
   --accent-dark: #005f5f;
 }
 
+/* 高さの低い横向き画面(スマホの横持ち) */
+@custom-variant short-land (@media (orientation: landscape) and (max-height: 500px));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

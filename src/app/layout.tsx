@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     images: [
       {
-        url: "/og.png",
+        url: "/og.png?v=2",
         width: 1200,
         height: 630,
-        alt: "見えない機構を、可視化する。包装機の熱シール機構の3DCG（85ers）",
+        alt: "見えない仕組みを可視化する映像制作。横型ピロー包装機の3DCG（85ers／EIGHTYFIVERS）",
       },
     ],
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: ["/og.png?v=2"],
   },
 };
 
