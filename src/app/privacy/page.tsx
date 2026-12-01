@@ -32,9 +32,8 @@ const items = [
     ],
 ] as const;
 
-// 制定日（公開日）と改定日（改定の公開日）
+// 制定日（公開日）
 const ENACTED = "2026年12月1日";
-const REVISED = "2026年12月2日";
 
 export default function Privacy() {
     return (
@@ -52,9 +51,7 @@ export default function Privacy() {
                         </div>
                     ))}
                 </dl>
-                <p className="text-xs text-white/75">
-                    {ENACTED} 制定・{REVISED} 改定
-                </p>
+                <p className="text-xs text-white/75">{ENACTED} 制定</p>
                 <Link
                     href="/#contact"
                     className="inline-flex min-h-11 items-center text-xs text-[#00b3b3] underline underline-offset-4"
