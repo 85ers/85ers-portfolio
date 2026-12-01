@@ -1,7 +1,9 @@
 "use client";
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { useRef, useState, useCallback } from "react";
+import MailActions from "./MailActions";
 
 export default function Contact() {
     const sectionRef = useRef(null);
@@ -24,7 +26,7 @@ export default function Contact() {
                 ref={sectionRef}
                 className="relative py-32 md:py-44 px-6 md:px-16 lg:px-24 min-h-[70vh] flex items-center overflow-x-clip [word-break:auto-phrase]"
             >
-                <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                     {/* Left: Giant Typography */}
                     <motion.div
                         initial={{ opacity: 0, x: -60 }}
@@ -40,7 +42,7 @@ export default function Contact() {
 
                     {/* Right: CTA */}
                     <motion.div
-                        className="space-y-8"
+                        className="space-y-8 max-w-2xl lg:max-w-none"
                         initial={{ opacity: 0, x: 60 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
@@ -85,7 +87,7 @@ export default function Contact() {
                         <motion.a
                             href="https://forms.gle/mxucbJBfzUWBCBbb8"
                             onClick={handleContactClick}
-                            className="group inline-flex items-center gap-3 px-6 md:px-10 py-5 bg-[#008080] hover:bg-[#006d6d] text-white font-semibold tracking-wide transition-all duration-500 teal-box-glow hover:shadow-[0_0_40px_rgba(0,128,128,0.5)] cursor-pointer"
+                            className="group flex w-full items-center justify-center gap-3 px-6 md:px-10 py-5 bg-[#008080] hover:bg-[#006d6d] text-white font-semibold tracking-wide transition-all duration-500 teal-box-glow hover:shadow-[0_0_40px_rgba(0,128,128,0.5)] cursor-pointer"
                             initial={{ opacity: 0, y: 20 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ delay: 1.1, duration: 0.8 }}
@@ -112,20 +114,13 @@ export default function Contact() {
                         </motion.a>
 
                         {/* Email */}
-                        <motion.p
-                            className="text-xs text-white/55 leading-relaxed"
+                        <motion.div
                             initial={{ opacity: 0 }}
                             animate={isInView ? { opacity: 1 } : {}}
                             transition={{ delay: 1.3, duration: 0.8 }}
                         >
-                            メールでのご相談：
-                            <a
-                                href="mailto:yuto.edit.works@gmail.com"
-                                className="ml-1 text-white/80 underline decoration-[#008080]/60 underline-offset-4 hover:text-white"
-                            >
-                                yuto.edit.works@gmail.com
-                            </a>
-                        </motion.p>
+                            <MailActions />
+                        </motion.div>
 
                         {/* For production companies / corporate clients */}
                         <motion.div
@@ -146,14 +141,20 @@ export default function Contact() {
                                             <li>実写へのCG合成（トラッキング・影・反射・色合わせ）</li>
                                             <li>After Effectsでの解説グラフィック</li>
                                             <li>SNS向けショート</li>
-                                            <li>支給イラスト・漫画原稿のパーツ分解とモーション制作（漫画PVなど）</li>
+                                            <li>
+                                                支給イラスト・漫画原稿のパーツ分解とモーション制作（漫画PVなど）
+                                                <p className="mt-2 border-l border-white/20 pl-3">
+                                                    <span className="block">漫画PVは、統合画像・レイヤー分けPSDのどちらもご相談ください。</span>
+                                                    <span className="block">.aepでの納品・修正もご相談ください（条件は個別に）。</span>
+                                                </p>
+                                            </li>
                                         </ul>
-                                        <p className="mt-2 text-white/55">撮影は行いません。</p>
+                                        <p className="mt-2">撮影は行いません。</p>
                                     </dd>
                                 </div>
                                 <div className="flex gap-4">
                                     <dt className="w-16 shrink-0 text-white/55">ご相談</dt>
-                                    <dd className="text-white/75">メールまたはフォームから。リモートでの対応を基本とします。</dd>
+                                    <dd className="text-white/75">リモートでの対応を基本とします。</dd>
                                 </div>
                                 <div className="flex gap-4">
                                     <dt className="w-16 shrink-0 text-white/55">条件</dt>
@@ -163,6 +164,19 @@ export default function Contact() {
                                 </div>
                             </dl>
                         </motion.div>
+
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            animate={isInView ? { opacity: 1 } : {}}
+                            transition={{ delay: 1.5, duration: 0.8 }}
+                        >
+                            <Link
+                                href="/privacy"
+                                className="inline-flex min-h-11 items-center text-xs text-white/55 underline underline-offset-4 hover:text-white"
+                            >
+                                個人情報の取り扱い
+                            </Link>
+                        </motion.p>
                     </motion.div>
                 </div>
             </section>
