@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const items = [
-    ["受け取る情報", "フォームではお名前・メールアドレス・ご相談内容など（会社名・電話番号・SNSアカウントは任意）。メールではお送りいただいた内容。"],
+    ["受け取る情報", "フォームではお名前・メールアドレス・ご相談内容など（会社名・電話番号・SNSアカウントは任意）。メールではお送りいただいた内容。ご希望でSNSのDMやオンライン打ち合わせなどを使う場合は、そのアカウント名・IDとやりとりの内容。"],
     ["使い道", "ご相談への返信と内容の確認、お見積りとご提案、ご依頼後の制作・納品と請求の連絡、お問い合わせの経路の把握に使います。"],
-    ["利用するサービス", "受付と管理にGoogle（フォーム・Gmail）とNotionを使います。"],
+    ["利用するサービス", "受付と管理にGoogle（フォーム・Gmail）とNotionを使います。やりとりには、ご希望に応じてInstagram・X・Zoom・Google Meet・LINEなどを使います。"],
     ["第三者への提供", "法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。"],
     [
         "安全管理",
@@ -32,8 +32,9 @@ const items = [
     ],
 ] as const;
 
-// 制定日（公開日）
+// 制定日（公開日）と改定日（改定の公開日）
 const ENACTED = "2026年12月1日";
+const REVISED = "2026年12月2日";
 
 export default function Privacy() {
     return (
@@ -51,7 +52,9 @@ export default function Privacy() {
                         </div>
                     ))}
                 </dl>
-                <p className="text-xs text-white/75">{ENACTED} 制定</p>
+                <p className="text-xs text-white/75">
+                    {ENACTED} 制定・{REVISED} 改定
+                </p>
                 <Link
                     href="/#contact"
                     className="inline-flex min-h-11 items-center text-xs text-[#00b3b3] underline underline-offset-4"
