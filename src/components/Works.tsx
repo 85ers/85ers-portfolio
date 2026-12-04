@@ -63,7 +63,7 @@ const works: Work[] = [
                 id: "main",
                 label: "本編",
                 // 同じ名前で差し替えるときは v の数字を上げる（/works/* は最大1日キャッシュされる）
-                src: "/works/video0.mp4?v=3",
+                src: "/works/video0.mp4?v=4",
                 poster: "/works/video0-poster.jpg?v=3",
                 duration: "38秒",
                 note: "透過カバーによる内部可視化から4工程の解説・ライン全体・仕様パネルまでを38秒にまとめています。仕様の数値は説明用の設定値です。",
